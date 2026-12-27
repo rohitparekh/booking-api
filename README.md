@@ -2,7 +2,7 @@
 
 A REST API for a small service business, with a simple admin page that uses it. All names in the sample data are invented.
 
-**Status:** work in progress. The app and its tests have not been run yet.
+**Status:** demo project. The tests pass on GitHub Actions. The Docker setup, the admin page against the real API and the API documentation page have not been tried yet.
 
 **Live demo and screenshots:** not available yet.
 
