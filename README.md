@@ -2,9 +2,15 @@
 
 A REST API for a small service business, with a simple admin page that uses it. All names in the sample data are invented.
 
-**Status:** demo project. The tests pass on GitHub Actions. The Docker setup, the admin page against the real API and the API documentation page have not been tried yet.
+**Status:** demo project. The tests pass on GitHub Actions, and the screenshots below come from the running app with its sample data. The Docker setup has not been tried yet.
 
-**Live demo and screenshots:** not available yet.
+![A day of bookings for two people](docs/bookings.png)
+
+![Invoice list](docs/invoices.png)
+
+![Generated API documentation](docs/api-docs.png)
+
+**Live demo:** not available yet.
 
 ## What it does
 
