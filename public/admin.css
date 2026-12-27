@@ -1,0 +1,87 @@
+:root {
+    --navy: #17213f;
+    --muted: #566079;
+    --line: #ccd4e2;
+    --field: #7d89a3;
+    --page: #e6ecf5;
+    --card: #ffffff;
+    --coral: #c8401f;
+    --coral-soft: #ffe3da;
+    --blue-soft: #d5e2fb;
+    --green-soft: #d3eedd;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--navy);
+    font: 1rem/1.5 "Schibsted Grotesk", ui-sans-serif, sans-serif;
+}
+
+h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+h2 { margin: 0; font-size: 1.25rem; font-weight: 800; }
+h3 { margin: 0; font-size: 1rem; font-weight: 800; }
+p { margin: 0; }
+
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+
+button, input, select { min-height: 2.75rem; font: inherit; color: inherit; }
+button { padding: 0 1rem; border: 0; border-radius: 0.4rem; background: var(--navy); color: #fff; font-weight: 600; cursor: pointer; }
+button:hover { background: var(--coral); }
+button:disabled { opacity: 0.6; cursor: wait; }
+button.quiet { border: 1px solid var(--field); background: var(--card); color: var(--navy); }
+button.quiet:hover { border-color: var(--navy); }
+button.link { padding: 0; background: none; text-decoration: underline; text-underline-offset: 0.25em; }
+
+label { display: grid; gap: 0.25rem; font-weight: 600; }
+input, select { width: 100%; min-width: 0; padding: 0 0.75rem; border: 1px solid var(--field); border-radius: 0.4rem; background: var(--card); }
+
+.muted { color: var(--muted); }
+.error { padding: 0.6rem 0.8rem; border-radius: 0.4rem; background: var(--coral-soft); color: #7e2410; font-weight: 600; }
+.stack { display: grid; gap: 1rem; }
+
+.login { display: grid; min-height: 100dvh; padding: 1rem; place-items: center; background: var(--navy); }
+.login form { width: min(100%, 24rem); padding: 2rem; border-radius: 0.8rem; background: var(--card); }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; padding: 0.5rem clamp(1rem, 4vw, 3rem); background: var(--navy); color: #fff; }
+.brand { font-size: 1.25rem; font-weight: 800; }
+.bar nav { display: flex; gap: 1.25rem; margin-right: auto; }
+.bar a { display: grid; min-height: 2.75rem; align-items: center; border-bottom: 3px solid transparent; color: inherit; text-decoration: none; }
+.bar a:hover { border-color: var(--field); }
+.bar a[aria-current="page"] { border-color: #ff8a66; font-weight: 600; }
+
+.notice { padding: 0.75rem clamp(1rem, 4vw, 3rem); background: var(--blue-soft); font-weight: 600; }
+.notice:empty { display: none; }
+
+#app main { max-width: 76rem; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
+section { display: grid; gap: 1.5rem; }
+.title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.day-picker { display: flex; gap: 0.5rem; }
+
+/* One column for each person, like the pages of an appointment book. */
+.schedule { display: grid; grid-auto-columns: minmax(16rem, 1fr); grid-auto-flow: column; overflow-x: auto; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--card); }
+.column { min-width: 0; min-height: 14rem; overflow-wrap: anywhere; }
+.column + .column { border-left: 1px solid var(--line); }
+.column h2 { padding: 0.75rem 1rem; border-bottom: 2px solid var(--navy); }
+.column ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin: 0; padding: 0.75rem; list-style: none; }
+.column > p, .empty { padding: 1rem; }
+
+.booking { display: grid; gap: 0.25rem; padding: 0.75rem; border-radius: 0.4rem; background: var(--blue-soft); }
+.booking.completed { background: var(--green-soft); }
+.booking.cancelled { background: var(--page); }
+.booking.cancelled h3 { text-decoration: line-through; }
+.booking time { font-weight: 600; font-variant-numeric: tabular-nums; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+
+.panel { display: grid; justify-items: start; gap: 1rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--card); }
+.fields { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--card); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.number { text-align: right; font-variant-numeric: tabular-nums; }
+.pager { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }

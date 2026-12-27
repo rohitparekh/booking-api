@@ -1,0 +1,38 @@
+services:
+  app:
+    build: .
+    ports: ["8000:8000"]
+    volumes: &code
+      - .:/app
+      - vendor:/app/vendor
+    depends_on: &needs
+      db:
+        condition: service_healthy
+
+  queue:
+    build: .
+    command: php artisan queue:work --tries=3 --backoff=10
+    restart: unless-stopped
+    volumes: *code
+    depends_on: *needs
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: pg_isready -U ${DB_USERNAME} -d ${DB_DATABASE}
+      interval: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit
+    ports: ["8025:8025"]
+
+volumes:
+  vendor:
+  database:
